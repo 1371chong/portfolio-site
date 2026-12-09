@@ -1,0 +1,49 @@
+/* Expertise, workstation and workflow page refresh */
+.info-page-banner { margin-bottom:0; }
+.page-title-banner + #skills.section,.page-title-banner + #workspace.section,.page-title-banner + #workflow.section { padding-top:clamp(42px,6vw,76px)!important; }
+.site-page #skills { background:radial-gradient(ellipse at 8% 38%,rgba(79,155,220,.1),transparent 28%),linear-gradient(180deg,#f2f7fb,#f8fafc 54%,#eef4f8)!important; }
+.site-page #skills .expertise-heading { border-color:#d9e7f0; background:linear-gradient(120deg,#f7fbff,#eaf4f8); box-shadow:0 14px 38px rgba(37,83,111,.06); }
+.site-page #skills .expertise-kicker { color:#3478a8!important; }
+.site-page #skills .expertise-heading .headline-l { color:#17384d!important; }
+.site-page #skills .expertise-intro { color:#637886!important; }
+.site-page #skills .skill-row { border-color:#dce7ed; background:linear-gradient(145deg,#fff,#f8fbfc); box-shadow:0 10px 27px rgba(31,67,88,.055); }
+.site-page #skills .skill-row:hover { border-color:#aacbd9; background:#fff; box-shadow:0 19px 38px rgba(31,67,88,.11); }
+.site-page #skills .skill-row::after { height:3px; border-radius:0 0 3px 3px; }
+.site-page #skills .skill-family { background:#eef5f7; color:#527484!important; }
+.site-page #skills .skill-name { color:#17384d!important; }
+.site-page #skills .skill-desc { color:#647986!important; }
+.site-page #skills .skill-mark { border:1px solid rgba(39,104,138,.09); box-shadow:0 5px 12px rgba(31,67,88,.06); }
+.site-page #workspace { background:radial-gradient(ellipse at 92% 20%,rgba(64,156,190,.12),transparent 30%),linear-gradient(180deg,#f1f7f8,#f9fbfa 60%,#eff5f4)!important; }
+.site-page #workspace .workstation-heading { border-color:#d7e6e5; background:linear-gradient(118deg,#f9fcfa,#eaf3f2); }
+.site-page #workspace .workstation-kicker { color:#39807a!important; }
+.site-page #workspace .workstation-heading .headline-l { color:#1b4142!important; }
+.site-page #workspace .workstation-intro { color:#687d7b!important; }
+.site-page #workspace .workstation-status { border-color:#cfe1dd; background:#fafffd; color:#39766a!important; }
+.site-page #workspace .workstation-status i { background:#4bb697; box-shadow:0 0 0 4px rgba(75,182,151,.14); }
+.site-page #workspace .workstation-spec-card,.site-page #workspace .workstation-software-card { border-color:#d8e5e3; box-shadow:0 16px 38px rgba(30,76,73,.07); }
+.site-page #workspace .workstation-spec-card { background:linear-gradient(145deg,#fff,#f6faf9); }
+.site-page #workspace .workstation-card-icon { border-color:#d6e6e1; background:#eaf5f1; color:#297663; }
+.site-page #workspace .workstation-spec-list > div { border-color:#e2ece9; background:#f7faf8; transition:transform .18s,border-color .18s,background .18s; }
+.site-page #workspace .workstation-spec-list > div:hover { transform:translateX(3px); border-color:#bcdcd1; background:#fff; }
+.site-page #workspace .workstation-software-card { border-color:#254e53; background:linear-gradient(145deg,#183e48,#205e64); }
+.site-page #workspace .workstation-software-grid > span { border-color:rgba(210,245,238,.17); background:rgba(255,255,255,.075); }
+.site-page #workspace .workstation-software-grid b { color:#8ef0d4!important; }
+.site-page #workflow { background:radial-gradient(ellipse at 92% 12%,rgba(59,162,190,.15),transparent 31%),linear-gradient(180deg,#eff6f8,#f8fafb 58%,#edf3f7)!important; }
+.site-page #workflow::before { border-color:rgba(35,131,153,.14); box-shadow:0 0 0 34px rgba(35,131,153,.035),0 0 0 72px rgba(35,131,153,.025); }
+.site-page #workflow > .container > .headline-l { border-color:#d8e5eb; background:linear-gradient(118deg,#fff,#f1f7fa 60%,#e7f1f5); color:#1a3c50!important; box-shadow:0 16px 40px rgba(26,67,86,.06); }
+.site-page #workflow > .container > .headline-l::before { color:#4e788c; }
+.site-page #workflow > .container > .headline-l::after { border-color:#d2e5eb; background:#edf6f8; color:#33798a; }
+.site-page #workflow .workflow-card { border-color:#dce7eb; background:rgba(255,255,255,.96); box-shadow:0 13px 30px rgba(26,67,86,.055); }
+.site-page #workflow .workflow-card:hover { border-color:#bed5dc; box-shadow:0 20px 42px rgba(26,67,86,.11); }
+.site-page #workflow .workflow-card:nth-child(1) { --workflow-accent:#237b83; }
+.site-page #workflow .workflow-card:nth-child(2) { --workflow-accent:#528d73; }
+.site-page #workflow .workflow-card:nth-child(3) { --workflow-accent:#c17b56; }
+.site-page #workflow .workflow-card:nth-child(4) { --workflow-accent:#54789a; }
+.site-page #workflow .workflow-card h3 { color:#1b3c4e!important; }
+.site-page #workflow .workflow-card p { color:#697d89!important; }
+.site-page #workflow .workflow-note { border-color:#1d4954; background:linear-gradient(110deg,#173e4b,#23656b); box-shadow:0 16px 32px rgba(23,62,75,.13); }
+.site-page #workflow .workflow-note::after { border-color:rgba(142,240,212,.28); box-shadow:0 0 0 22px rgba(142,240,212,.05); }
+.site-page #workflow .workflow-note h3 { color:#f2fbf8!important; }
+.site-page #workflow .workflow-note p { color:rgba(235,248,246,.75)!important; }
+@media(max-width:650px) { .page-title-banner + #skills.section,.page-title-banner + #workspace.section,.page-title-banner + #workflow.section { padding-top:36px!important; } .site-page #skills .expertise-heading,.site-page #workspace .workstation-heading { box-shadow:0 9px 24px rgba(31,67,88,.05); } }
+@media(prefers-reduced-motion:reduce) { .site-page #skills .skill-row,.site-page #workspace .workstation-spec-list > div { transition:none; } }

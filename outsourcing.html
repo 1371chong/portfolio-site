@@ -19,22 +19,22 @@
     <link rel="stylesheet" href="css/reference-style.css">
     <script src="js/contact-config.js"></script>
     <link rel="stylesheet" href="css/complete-redesign.css">
+    <link rel="stylesheet" href="css/reviews-page.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 </head>
 <body class="kmong-page">
     <nav class="navbar" id="navbar" aria-label="주요 메뉴">
         <div class="nav-inner">
-            <a href="index.html" class="brand">JWB STUDIO</a>
+            <a href="index.html" class="brand" aria-label="JWB STUDIO"><img class="brand-symbol" src="img/logo/jwb-symbol.svg" alt=""><span class="brand-copy"><strong>JWB STUDIO</strong></span></a>
             <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav-menu"><span></span><span></span><span></span></button>
             <ul class="nav-menu" id="site-nav-menu">
                 <li><a href="index.html" data-i18n="navHome">홈</a></li>
                 <li><a href="about.html" data-i18n="navAbout">소개</a></li>
                 <li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="portfolio-menu-toggle" aria-expanded="false" aria-controls="portfolio-submenu" data-i18n="portfolioMenu">포트폴리오</button><ul class="nav-submenu portfolio-submenu" id="portfolio-submenu" hidden><li><a href="portfolio.html#works" data-portfolio-category="all" data-i18n="portfolioAll">전체 포트폴리오</a></li><li><a href="portfolio-motion.html#works" data-portfolio-category="모션그래픽" data-i18n="catMotion">모션그래픽</a></li><li><a href="portfolio-3d.html#works" data-portfolio-category="3D 비주얼" data-i18n="cat3d">3D 비주얼</a></li><li><a href="portfolio-typography.html#works" data-portfolio-category="타이포그래픽" data-i18n="catTypography">타이포그래픽</a></li><li><a href="portfolio-poster.html#works" data-portfolio-category="포스터 디자인" data-i18n="catPoster">포스터 디자인</a></li><li><a href="portfolio-variety-poster.html#works" data-portfolio-category="예능 포스터" data-i18n="catVarietyPoster">예능 포스터</a></li><li><a href="portfolio-advertising.html#works" data-portfolio-category="광고영상" data-i18n="catAdvertising">광고영상</a></li><li><a href="portfolio-web-variety.html#works" data-portfolio-category="웹예능" data-i18n="catWebVariety">웹예능</a></li><li><a href="portfolio-youtube.html#works" data-portfolio-category="유튜브 홍보영상" data-i18n="catYoutube">유튜브 홍보영상</a></li><li><a href="portfolio-website.html#works" data-portfolio-category="웹사이트" data-i18n="catWebsite">웹사이트</a></li><li><a href="portfolio-automation.html#works" data-portfolio-category="자동화·봇" data-i18n="catAutomation">자동화·봇</a></li><li><a href="portfolio-other.html#works" data-portfolio-category="기타" data-i18n="catOther">기타</a></li></ul></li>
-                <li><a href="skills.html" data-i18n="navExpertise">전문 분야</a></li>
-                <li><a href="workspace.html" data-i18n="navWorkspace">작업 환경</a></li>
-                <li><a href="workflow.html" data-i18n="workflowMenu">작업 과정</a></li>
-                <li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="notices-menu-toggle" aria-expanded="false" aria-controls="notices-submenu" data-i18n="noticesMenu">공지사항</button><ul class="nav-submenu notices-submenu" id="notices-submenu" hidden><li><a href="notices.html" data-i18n="noticeAll">전체 공지</a></li><li><a href="notices-notice.html" data-i18n="noticeCategoryNotice">공지사항</a></li><li><a href="notices-updates.html" data-i18n="noticeCategoryUpdate">업데이트</a></li><li><a href="notices-work.html" data-i18n="noticeCategoryWork">작업 소식</a></li><li><a href="notices-events.html" data-i18n="noticeCategoryEvent">이벤트</a></li><li><a href="notices-maintenance.html" data-i18n="noticeCategoryMaintenance">점검 안내</a></li><li><a href="notices-other.html" data-i18n="noticeCategoryOther">기타</a></li></ul></li><li><a href="website-history.html" data-i18n="websiteHistoryMenu">웹사이트 연혁</a></li>
+                <li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="expertise-menu-toggle" aria-expanded="false" aria-controls="expertise-submenu" data-i18n="navExpertise">전문 분야</button><ul class="nav-submenu expertise-submenu" id="expertise-submenu" hidden><li><a href="skills.html" data-i18n="navExpertise">전문 분야</a></li><li><a href="workspace.html" data-i18n="navWorkspace">작업 환경</a></li><li><a href="workflow.html" data-i18n="workflowMenu">작업 과정</a></li></ul></li>
+                <li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="notices-menu-toggle" aria-expanded="false" aria-controls="notices-submenu" data-i18n="noticesMenu">공지사항</button><ul class="nav-submenu notices-submenu" id="notices-submenu" hidden><li><a href="notices.html" data-i18n="noticeAll">전체 공지</a></li><li><a href="notices-notice.html" data-i18n="noticeCategoryNotice">공지사항</a></li><li><a href="notices-updates.html" data-i18n="noticeCategoryUpdate">업데이트</a></li><li><a href="notices-work.html" data-i18n="noticeCategoryWork">작업 소식</a></li><li><a href="notices-events.html" data-i18n="noticeCategoryEvent">이벤트</a></li><li><a href="notices-maintenance.html" data-i18n="noticeCategoryMaintenance">점검 안내</a></li><li><a href="notices-other.html" data-i18n="noticeCategoryOther">기타</a></li></ul></li><li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="other-menu-toggle" aria-expanded="false" aria-controls="other-submenu" data-i18n="otherMenu">기타</button><ul class="nav-submenu other-submenu" id="other-submenu" hidden><li><a href="resources.html" data-i18n="resourcesMenu">자료실</a></li><li><a href="website-history.html" data-i18n="websiteHistoryMenu">웹사이트 연혁</a></li></ul></li>
                 <li><a href="faq.html" data-i18n="faqMenu">자주 묻는 질문</a></li>
-                <li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="outsourcing-menu-toggle" aria-expanded="false" aria-controls="outsourcing-submenu" data-i18n="outsourcingMenu">외주서비스</button><ul class="nav-submenu outsourcing-submenu" id="outsourcing-submenu" hidden><li><a href="outsourcing.html" data-i18n="outsourcingMenu" aria-current="page">외주서비스</a></li><li><a href="inquiry-status.html" data-i18n="inquiryStatusMenu">문의 진행 확인</a></li></ul></li>
+                <li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="outsourcing-menu-toggle" aria-expanded="false" aria-controls="outsourcing-submenu" data-i18n="outsourcingMenu">외주서비스</button><ul class="nav-submenu outsourcing-submenu" id="outsourcing-submenu" hidden><li><a href="outsourcing.html" data-i18n="outsourcingMenu" aria-current="page">외주서비스</a></li><li><a href="reviews.html" data-i18n="reviewsMenu">후기 게시판</a></li><li><a href="inquiry-status.html" data-i18n="inquiryStatusMenu">문의 진행 확인</a></li></ul></li>
                 <li><a href="admin-login.html" class="admin-nav-btn" data-i18n="navAdmin">관리자</a></li>
                 <li class="language-control">
                     <button type="button" class="language-toggle" id="language-toggle" aria-label="언어 선택" aria-expanded="false" aria-haspopup="menu">KO</button>
@@ -48,29 +48,26 @@
         </div>
     </nav>
 
-    <section class="outsourcing-hero">
-        <div class="container outsourcing-hero-inner">
-            <div class="outsourcing-hero-copy">
-                <p class="outsourcing-eyebrow"><span></span> JWB STUDIO · <em data-i18n="outsourcingCreativeServices">CREATIVE SERVICES</em></p>
-                <h1><span class="outsourcing-title-line" data-i18n="outsourcingHeroTitleA">브랜드의 다음 장면을</span><br><span data-i18n="outsourcingHeroTitleB">완성도 있게 만듭니다.</span></h1>
-                <p class="outsourcing-hero-desc" data-i18n="outsourcingHeroDescription">모션그래픽과 3D 비주얼로 아이디어를 선명한 결과물로 완성합니다. 프로젝트의 목적과 활용 방식에 맞춰 작업 범위부터 함께 정합니다.</p>
-                <div class="outsourcing-hero-actions">
-                    <a class="btn-solid" href="#service-packages"><span data-i18n="outsourcingBrowseServices">서비스 살펴보기</span> <span aria-hidden="true">↓</span></a>
-                    <a class="btn-outline" href="#inquiry-preparation"><span data-i18n="outsourcingPrepareInquiry">문의 준비하기</span> <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="outsourcing-hero-meta">
-                    <span>2D / 3D MOTION</span><i></i><span>VIDEO & VISUAL CONTENT</span>
-                </div>
+    <section class="page-title-banner outsourcing-page-banner" aria-labelledby="outsourcing-page-title">
+        <div class="page-title-banner-inner">
+            <div class="page-title-side">
+                <h1 id="outsourcing-page-title" data-i18n="outsourcingMenu">외주서비스</h1>
+                <nav class="page-breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html" data-i18n="navHome">홈</a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="outsourcingMenu">외주서비스</span>
+                </nav>
             </div>
-            <div class="outsourcing-hero-art" aria-hidden="true">
-                <div class="outsourcing-orbit orbit-a"></div>
-                <div class="outsourcing-orbit orbit-b"></div>
-                <div class="outsourcing-orbit orbit-c"></div>
-                <div class="outsourcing-sphere"></div>
-                <span class="outsourcing-art-index">01—02<br>VISUAL<br>STUDIES</span>
+            <div class="page-title-message">
+                <p class="page-title-eyebrow">JWB STUDIO <span>·</span> <span data-i18n="outsourcingCreativeServices">CREATIVE SERVICES</span></p>
+                <h2 data-i18n="outsourcingBannerSlogan">브랜드의 다음 장면을 완성도 있게 만듭니다.</h2>
+                <p data-i18n="outsourcingHeroDescription">모션그래픽과 3D 비주얼로 아이디어를 선명한 결과물로 완성합니다. 프로젝트의 목적과 활용 방식에 맞춰 작업 범위부터 함께 정합니다.</p>
+                <div class="page-title-actions">
+                    <a href="#service-packages"><span data-i18n="outsourcingBrowseServices">서비스 살펴보기</span><span aria-hidden="true">↓</span></a>
+                    <a href="#inquiry-preparation"><span data-i18n="outsourcingPrepareInquiry">문의 준비하기</span><span aria-hidden="true">↗</span></a>
+                </div>
             </div>
         </div>
-        <a class="outsourcing-scroll" href="#service-packages"><span data-i18n="outsourcingScroll">SCROLL TO EXPLORE</span><i></i></a>
+        <div class="page-title-model-wrap"><model-viewer class="page-title-model" src="assets/models/jwb-orbit-studio.glb" alt="JWB STUDIO detailed teal and silver orbital 3D sculpture" camera-controls auto-rotate rotation-per-second="14deg" interaction-prompt="none" shadow-intensity="0.8" exposure="1.05" camera-orbit="35deg 72deg 2.9m" field-of-view="30deg" loading="eager" reveal="auto"></model-viewer></div>
+                <span class="page-title-art page-title-art-one" aria-hidden="true"></span><span class="page-title-art page-title-art-two" aria-hidden="true"></span>
     </section>
 
     <section class="section" id="service-packages">
@@ -140,6 +137,7 @@
                 <h3 id="kmong-review-title" data-i18n="outsourcingReviewTitle">실제 리뷰와 평점 확인</h3>
                 <p class="body-text" data-i18n="outsourcingReviewDescription">최신 후기와 평점은 크몽 서비스 페이지에서 확인해 주세요.</p>
                 <a class="btn-outline" id="kmong-review-link" href="https://kmong.com/" target="_blank" rel="noopener noreferrer" data-i18n="outsourcingReviewCta">크몽 리뷰·평점 보기</a>
+                <a class="reviews-board-link" href="reviews.html" data-i18n="reviewsMenu">후기 게시판</a>
             </div>
         </div>
     </section>
@@ -148,7 +146,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-top">
-                <div class="footer-brand">JWB STUDIO</div>
+                <div class="footer-brand brand-lockup"><img class="brand-symbol" src="img/logo/jwb-symbol.svg" alt=""><span class="brand-copy"><strong>JWB STUDIO</strong></span></div>
                 <div class="footer-policies">
                     <a href="terms.html" data-i18n="termsMenu">이용약관</a>
                     <a href="privacy.html" data-i18n="privacyMenu">개인정보처리방침</a>
@@ -202,8 +200,22 @@
         window.addEventListener('jwb:languagechange', updatePrepProgress);
         updatePrepProgress();
     </script>
+<script>
+  (() => {
+    const model = document.querySelector('.page-title-model');
+    if (!model) return;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => motionPreference.matches ? model.removeAttribute('auto-rotate') : model.setAttribute('auto-rotate', '');
+    syncMotion();
+    motionPreference.addEventListener?.('change', syncMotion);
+  })();
+</script>
 </body>
 </html>
+
+
+
+
 
 
 

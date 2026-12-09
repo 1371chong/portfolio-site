@@ -72,7 +72,7 @@
 <body>
     <nav class="navbar scrolled" id="navbar">
         <div class="nav-inner">
-            <a href="index.html" class="brand">JWB STUDIO [ADMIN]</a>
+            <a href="index.html" class="brand" aria-label="JWB STUDIO 관리자"><img class="brand-symbol" src="img/logo/jwb-symbol.svg" alt=""><span class="brand-copy"><strong>JWB STUDIO</strong></span></a>
             <ul class="nav-menu">
                 <li><a href="#" id="logout-btn">로그아웃</a></li>
             </ul>
@@ -224,6 +224,20 @@
                 <tbody id="notice-table-body"><tr><td colspan="5" style="text-align:center;">불러오는 중...</td></tr></tbody>
             </table></div>
         </div>
+
+        <section class="admin-section" aria-labelledby="resources-admin-title">
+            <h2 class="headline-m" id="resources-admin-title" style="font-size:1.8rem;">자료실 관리</h2>
+            <p class="body-text">가이드와 참고 파일을 등록하면 공개 자료실에서 방문자가 다운로드할 수 있습니다. 파일당 최대 20MB까지 올릴 수 있습니다.</p>
+            <form id="resource-admin-form" class="cjenm-form mt-30">
+                <input type="hidden" id="resource-admin-id"><input type="hidden" id="resource-admin-old-path">
+                <div class="admin-form-grid"><div class="input-group"><label for="resource-admin-category">카테고리</label><select id="resource-admin-category"><option>가이드</option><option>서식</option><option>참고 자료</option><option>기타</option></select></div><div class="input-group"><label for="resource-admin-title">자료 제목</label><input id="resource-admin-title" type="text" maxlength="160" required placeholder="예: 프로젝트 의뢰 준비 가이드"></div></div>
+                <div class="input-group"><label for="resource-admin-description">설명</label><textarea id="resource-admin-description" rows="3" maxlength="1000" placeholder="자료에 대한 간단한 설명"></textarea></div>
+                <div class="input-group"><label for="resource-admin-file">첨부 파일 (최대 20MB)</label><input id="resource-admin-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx" required><small id="resource-admin-file-status" class="body-text" aria-live="polite">새 자료를 등록할 파일을 선택해 주세요.</small></div>
+                <label class="body-text"><input id="resource-admin-published" type="checkbox" checked> 자료실에 공개</label><br><br>
+                <button type="submit" class="btn-solid btn-small" id="resource-admin-submit">자료 등록</button> <button type="button" class="btn-outline btn-small" id="resource-admin-cancel" hidden>취소</button> <small id="resource-admin-status" class="body-text" role="status" aria-live="polite"></small>
+            </form>
+            <div class="admin-table-scroll"><table class="admin-table"><thead><tr><th>자료</th><th>카테고리</th><th>파일</th><th>공개</th><th>관리</th></tr></thead><tbody id="resource-admin-table"><tr><td colspan="5" style="text-align:center">불러오는 중...</td></tr></tbody></table></div>
+        </section>
 
         <section class="admin-section" aria-labelledby="campaign-admin-title">
             <h2 class="headline-m" id="campaign-admin-title" style="font-size:1.8rem;">히어로·팝업·이벤트 배너 관리</h2>
@@ -835,6 +849,7 @@
     </script>
     <script src="js/admin-updates.js"></script>
     <script src="js/admin-campaigns.js"></script>
+    <script src="js/admin-resources.js"></script>
 </body>
 </html>
 

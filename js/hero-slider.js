@@ -24,10 +24,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const latestNoticeLink = document.getElementById('hero-latest-notice');
     const latestNoticeTitle = document.getElementById('hero-latest-notice-title');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     let current = 0;
     let timer = null;
     let paused = reducedMotion.matches;
     let swipeStart = null;
+
+    // Let the decorative 3D object respond gently to mouse movement on desktop.
+    if (finePointer.matches && !reducedMotion.matches) {
+        let pointerFrame = 0;
+        hero.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse' || pointerFrame || reducedMotion.matches) return;
+            pointerFrame = requestAnimationFrame(() => {
+                pointerFrame = 0;
+                const bounds = hero.getBoundingClientRect();
+                const x = ((event.clientX - bounds.left) / bounds.width - .5) * 18;
+                const y = ((event.clientY - bounds.top) / bounds.height - .5) * 14;
+                hero.style.setProperty('--hero-shift-x', `${x.toFixed(1)}px`);
+                hero.style.setProperty('--hero-shift-y', `${y.toFixed(1)}px`);
+            });
+        }, { passive:true });
+        hero.addEventListener('pointerleave', () => {
+            hero.style.removeProperty('--hero-shift-x');
+            hero.style.removeProperty('--hero-shift-y');
+        }, { passive:true });
+    }
 
     const resetProgress = () => {
         if (!progressFill) return;

@@ -1,5 +1,61 @@
 document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
+  const addMissingPageBanner = () => {
+    const page = window.location.pathname.split('/').pop() || 'index.html';
+    if (!navbar || !document.body.classList.contains('site-page') || page === 'index.html' || document.querySelector('.page-title-banner')) return;
+    const firstSection = document.querySelector('body.site-page > :is(section.section,main.section)');
+    if (!firstSection) return;
+
+    const language = window.JWB_I18N?.language || 'ko';
+    const t = key => {
+      const value = window.JWB_I18N?.t(key);
+      return value != null && value !== key ? value : '';
+    };
+    const labels = {
+      'about.html':['navAbout',{ko:'소개',en:'About',ja:'紹介'}],
+      'portfolio.html':['portfolioMenu',{ko:'포트폴리오',en:'Portfolio',ja:'ポートフォリオ'}],
+      'skills.html':['expertiseBannerTitle',{ko:'전문 분야',en:'Expertise',ja:'専門分野'}],
+      'workspace.html':['workspaceBannerTitle',{ko:'작업 환경',en:'Workspace',ja:'制作環境'}],
+      'workflow.html':['workflowBannerTitle',{ko:'작업 과정',en:'Workflow',ja:'制作の流れ'}],
+      'notices.html':['noticesMenu',{ko:'공지사항',en:'Notices',ja:'お知らせ'}],
+      'resources.html':['resourcesMenu',{ko:'자료실',en:'Resources',ja:'資料室'}],
+      'faq.html':['faqMenu',{ko:'자주 묻는 질문',en:'FAQ',ja:'よくある質問'}],
+      'website-history.html':['websiteHistoryMenu',{ko:'웹사이트 연혁',en:'Website history',ja:'サイトの更新履歴'}],
+      'inquiry-status.html':['inquiryStatusMenu',{ko:'문의 진행 확인',en:'Project status',ja:'お問い合わせ状況'}]
+    };
+    let [titleKey, titleFallback] = labels[page] || ['',{ko:document.title.split('|')[0].trim(),en:document.title.split('|')[0].trim(),ja:document.title.split('|')[0].trim()}];
+    let parentKey = '';
+    if (document.body.dataset.portfolioCategoryI18n) {
+      titleKey = document.body.dataset.portfolioCategoryI18n; titleFallback = {ko:document.body.dataset.portfolioCategory || '포트폴리오',en:document.body.dataset.portfolioCategory || 'Portfolio',ja:document.body.dataset.portfolioCategory || 'ポートフォリオ'}; parentKey = 'portfolioMenu';
+    } else if (document.body.dataset.noticeCategory) {
+      const categoryKeys = {'공지사항':'noticeCategoryNotice','업데이트':'noticeCategoryUpdate','작업 소식':'noticeCategoryWork','이벤트':'noticeCategoryEvent','점검 안내':'noticeCategoryMaintenance','기타':'noticeCategoryOther'};
+      titleKey = categoryKeys[document.body.dataset.noticeCategory] || 'noticeCategoryOther'; titleFallback = {ko:document.body.dataset.noticeCategory,en:'Notice',ja:'お知らせ'}; parentKey = 'noticesMenu';
+    } else if (page === 'inquiry-status.html') parentKey = 'outsourcingMenu';
+
+    const banner = document.createElement('section');
+    banner.className = 'generated-page-banner';
+    banner.setAttribute('aria-labelledby','generated-page-banner-title');
+    banner.innerHTML = '<div class="generated-page-banner-art" aria-hidden="true"><span class="generated-banner-orbit"></span><span class="generated-banner-disc"></span><span class="generated-banner-grid"></span></div><div class="generated-page-banner-inner"><div class="generated-page-banner-page"><h1 id="generated-page-banner-title"></h1><nav class="generated-page-breadcrumb" aria-label="Breadcrumb"><a class="generated-breadcrumb-home" href="index.html" data-i18n="navHome"></a><span aria-hidden="true">›</span><span class="generated-breadcrumb-parent" hidden></span><span class="generated-breadcrumb-current" aria-current="page"></span></nav></div><div class="generated-page-banner-message"><p class="generated-banner-kicker">JWB STUDIO · MOTION &amp; DIGITAL</p><h2 data-i18n="genericBannerHeadline"></h2><p class="generated-banner-description" data-i18n="genericBannerDescription"></p></div></div>';
+    const titleNode = banner.querySelector('#generated-page-banner-title');
+    const currentNode = banner.querySelector('.generated-breadcrumb-current');
+    if (titleKey) { titleNode.dataset.i18n = titleKey; currentNode.dataset.i18n = titleKey; }
+    const parent = banner.querySelector('.generated-breadcrumb-parent');
+    if (parentKey) { parent.dataset.i18n = parentKey; parent.hidden = false; }
+    const refreshBannerLanguage = () => {
+      const currentLanguage = window.JWB_I18N?.language || 'ko';
+      const translatedTitle = t(titleKey) || titleFallback[currentLanguage] || titleFallback.ko;
+      titleNode.textContent = translatedTitle;
+      currentNode.textContent = translatedTitle;
+      banner.querySelector('.generated-breadcrumb-home').textContent = ({ko:'홈',en:'Home',ja:'ホーム'})[currentLanguage] || '홈';
+      if (parentKey) parent.textContent = t(parentKey) || ({portfolioMenu:{ko:'포트폴리오',en:'Portfolio',ja:'ポートフォリオ'},noticesMenu:{ko:'공지사항',en:'Notices',ja:'お知らせ'},outsourcingMenu:{ko:'외주서비스',en:'Outsourcing',ja:'外注サービス'}}[parentKey]?.[currentLanguage] || '');
+      banner.querySelector('.generated-page-banner-message h2').textContent = t('genericBannerHeadline') || '움직임으로 브랜드의 가치를 높입니다';
+      banner.querySelector('.generated-banner-description').textContent = t('genericBannerDescription') || '모션그래픽 · 3D 비주얼 · 인터랙티브 웹';
+    };
+    navbar.after(banner);
+    refreshBannerLanguage();
+    window.addEventListener('jwb:languagechange', refreshBannerLanguage);
+  };
+  addMissingPageBanner();
   if (navbar) {
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 50);
@@ -81,17 +137,34 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. 스크롤 진행 바 생성 및 동작
     const progressBar = document.createElement('div');
     progressBar.className = 'scroll-progress-bar';
+    progressBar.setAttribute('aria-hidden', 'true');
     document.body.prepend(progressBar);
 
-    window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrollPercent = (scrollTop / docHeight) * 100;
-        progressBar.style.width = `${scrollPercent}%`;
-    });
+    let scrollFrame = 0;
+    let parallaxImages = [...document.querySelectorAll('.portfolio-image-thumb, img[data-scroll-parallax]')];
+    window.addEventListener('portfolio:ready', () => { parallaxImages = [...document.querySelectorAll('.portfolio-image-thumb, img[data-scroll-parallax]')]; updateScrollEffects(); });
+    const updateScrollEffects = () => {
+        if (scrollFrame) return;
+        scrollFrame = requestAnimationFrame(() => {
+            scrollFrame = 0;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progressBar.style.transform = `scaleX(${docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0})`;
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                parallaxImages.forEach(image => {
+                    const rect = image.getBoundingClientRect();
+                    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+                    const offset = Math.max(-12, Math.min(12, (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.025));
+                    image.style.setProperty('--scroll-parallax-y', `${offset.toFixed(1)}px`);
+                });
+            }
+        });
+    };
+    window.addEventListener('scroll', updateScrollEffects, { passive: true });
+    window.addEventListener('resize', updateScrollEffects, { passive: true });
+    updateScrollEffects();
 
     // 2. 커스텀 마우스 커서 동작
-    if (window.innerWidth >= 1024) {
+    if (window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
         const cursor = document.createElement('div');
         cursor.className = 'custom-cursor';
         document.body.appendChild(cursor);
@@ -106,6 +179,21 @@ document.addEventListener('DOMContentLoaded', () => {
             el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
             el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
         });
+    }
+
+    // 같은 사이트 안의 페이지 이동에 짧은 페이드 전환을 적용합니다.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.addEventListener('click', event => {
+            const link = event.target.closest('a[href]');
+            if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (link.target || link.hasAttribute('download') || link.closest('#project-modal, .modal, [role="dialog"]')) return;
+            const destination = new URL(link.href, window.location.href);
+            if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname && destination.search === window.location.search || destination.hash && destination.pathname === window.location.pathname && destination.search === window.location.search) return;
+            event.preventDefault();
+            document.body.classList.add('is-page-leaving');
+            window.setTimeout(() => { window.location.assign(destination.href); }, 180);
+        });
+        window.addEventListener('pageshow', () => document.body.classList.remove('is-page-leaving'));
     }
 
     // 3. 숫자 카운팅 애니메이션 (대상 요소에 클래스 및 data-target 속성 활용 시)
@@ -240,3 +328,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
+

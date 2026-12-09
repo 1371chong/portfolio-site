@@ -118,6 +118,99 @@ function driveThumbnailUrl(fileId) {
   return fileId ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w1200` : '';
 }
 
+let portfolioPreviewDialog;
+let portfolioPreviewTrigger = null;
+let activePreviewItem = null;
+
+function previewLabels() {
+  const language = window.JWB_I18N?.language || 'ko';
+  return language === 'en'
+    ? { preview: 'Quick preview', close: 'Close preview', details: 'View project details', media: 'Project preview' }
+    : language === 'ja'
+      ? { preview: 'プレビュー', close: 'プレビューを閉じる', details: '詳細を見る', media: '作品プレビュー' }
+      : { preview: '미리보기', close: '미리보기 닫기', details: '상세 보기', media: '작품 미리보기' };
+}
+
+function ensurePortfolioPreviewDialog() {
+  if (portfolioPreviewDialog) return portfolioPreviewDialog;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'portfolio-preview-dialog';
+  dialog.setAttribute('aria-labelledby', 'portfolio-preview-title');
+  dialog.innerHTML = '<div class="portfolio-preview-window"><div class="portfolio-preview-titlebar"><span class="portfolio-preview-window-mark" aria-hidden="true">J</span><span class="portfolio-preview-window-label">JWB STUDIO · PREVIEW</span><button type="button" class="portfolio-preview-close" aria-label="미리보기 닫기">×</button></div><div class="portfolio-preview-content"><div class="portfolio-preview-media"></div><div class="portfolio-preview-copy"><span class="portfolio-preview-category"></span><h2 id="portfolio-preview-title"></h2><p class="portfolio-preview-description"></p><a href="#" class="portfolio-preview-details"></a></div></div></div>';
+  document.body.append(dialog);
+  dialog.querySelector('.portfolio-preview-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    dialog.querySelector('.portfolio-preview-media').replaceChildren();
+    activePreviewItem = null;
+    document.body.classList.remove('portfolio-preview-open');
+    if (portfolioPreviewTrigger?.isConnected) portfolioPreviewTrigger.focus();
+    portfolioPreviewTrigger = null;
+  });
+  dialog.querySelector('.portfolio-preview-details').addEventListener('click', event => {
+    event.preventDefault();
+    if (!activePreviewItem) return;
+    const id = Number(activePreviewItem.id);
+    const trigger = portfolioPreviewTrigger;
+    portfolioPreviewTrigger = null;
+    dialog.close();
+    trigger?.focus();
+    openProject(id);
+  });
+  portfolioPreviewDialog = dialog;
+  return dialog;
+}
+
+function renderPortfolioPreview(item, trigger = null) {
+  if (!item) return;
+  const dialog = ensurePortfolioPreviewDialog();
+  activePreviewItem = item;
+  portfolioPreviewTrigger = trigger || document.activeElement;
+  const labels = previewLabels();
+  const title = localizedPortfolioValue(item, 'title');
+  const description = localizedPortfolioValue(item, 'description');
+  const category = window.JWB_I18N?.category(item.categoryLabel) || item.categoryLabel;
+  const mediaRoot = dialog.querySelector('.portfolio-preview-media');
+  mediaRoot.replaceChildren();
+  const assetUrl = publicMediaUrl(item.media_path);
+  const poster = driveThumbnailUrl(item.thumb_drive_file_id)
+    || (item.media_type === 'image' && assetUrl ? assetUrl : '')
+    || youtubeThumb(item.youtube)
+    || (item.drive_file_id ? driveThumbnailUrl(item.drive_file_id) : '');
+  if (item.media_type === 'video' && assetUrl) {
+    const video = document.createElement('video');
+    video.src = assetUrl; video.controls = true; video.playsInline = true; video.preload = 'metadata';
+    if (poster) video.poster = poster;
+    mediaRoot.append(video);
+  } else if (item.drive_file_id && !categoryTone(item.categoryLabel).includes('poster')) {
+    const frame = document.createElement('iframe');
+    frame.src = `https://drive.google.com/file/d/${encodeURIComponent(item.drive_file_id)}/preview`;
+    frame.title = `${title} ${labels.media}`; frame.allow = 'autoplay; fullscreen'; frame.allowFullscreen = true; frame.loading = 'lazy';
+    mediaRoot.append(frame);
+  } else if (getYouTubeId(item.youtube)) {
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube.com/embed/${getYouTubeId(item.youtube)}?rel=0&modestbranding=1`;
+    frame.title = `${title} ${labels.media}`; frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'; frame.allowFullscreen = true; frame.loading = 'lazy';
+    mediaRoot.append(frame);
+  } else if (poster) {
+    const image = document.createElement('img'); image.src = poster; image.alt = `${title} ${labels.media}`; image.loading = 'eager'; image.decoding = 'async';
+    mediaRoot.append(image);
+  } else {
+    const fallback = document.createElement('div'); fallback.className = 'portfolio-preview-fallback'; fallback.textContent = 'JWB STUDIO';
+    mediaRoot.append(fallback);
+  }
+  dialog.querySelector('.portfolio-preview-category').textContent = category;
+  dialog.querySelector('#portfolio-preview-title').textContent = title;
+  dialog.querySelector('.portfolio-preview-description').textContent = description || '';
+  dialog.querySelector('.portfolio-preview-details').textContent = labels.details;
+  dialog.querySelector('.portfolio-preview-close').setAttribute('aria-label', labels.close);
+  if (!dialog.open) {
+    dialog.showModal();
+    document.body.classList.add('portfolio-preview-open');
+    dialog.querySelector('.portfolio-preview-close').focus();
+  }
+}
+
 function applyPortfolioFilters() {
   const cards = [...document.querySelectorAll('.work-card')];
   let visibleCount = 0;
@@ -214,6 +307,7 @@ function renderPortfolio() {
           <span class="portfolio-view-link">${window.JWB_I18N?.t('projectLink') || '프로젝트 상세 보기'} <span aria-hidden="true">→</span></span>
         </div>
       </a>
+      <button type="button" class="portfolio-preview-button" aria-label="${escapeHtml(title)} ${previewLabels().preview}"><span aria-hidden="true">◉</span><span>${previewLabels().preview}</span></button>
       <button type="button" class="portfolio-favorite-toggle${portfolioFavorites.has(String(p.id)) ? ' is-favorite' : ''}" aria-pressed="${portfolioFavorites.has(String(p.id))}" aria-label="${window.JWB_I18N?.t(portfolioFavorites.has(String(p.id)) ? 'favoriteRemove' : 'favoriteAdd') || (portfolioFavorites.has(String(p.id)) ? '즐겨찾기 해제' : '즐겨찾기 추가')}"><span aria-hidden="true">${portfolioFavorites.has(String(p.id)) ? '♥' : '♡'}</span></button>
       </article>`;
   }).join('');
@@ -231,8 +325,13 @@ function renderPortfolio() {
 
   document.querySelectorAll('.work-card').forEach(card => {
     card.addEventListener('click', event => {
-      if (event.target.closest('.portfolio-favorite-toggle')) return;
+      if (event.target.closest('.portfolio-favorite-toggle,.portfolio-preview-button')) return;
       event.preventDefault(); openProject(Number(card.dataset.id));
+    });
+    card.querySelector('.portfolio-preview-button')?.addEventListener('click', event => {
+      event.preventDefault(); event.stopPropagation();
+      const item = portfolioData.find(project => Number(project.id) === Number(card.dataset.id));
+      renderPortfolioPreview(item, event.currentTarget);
     });
     card.querySelector('.portfolio-favorite-toggle')?.addEventListener('click', event => {
       event.preventDefault(); event.stopPropagation();
@@ -413,6 +512,21 @@ function openProject(id) {
 
 window.addEventListener('jwb:languagechange', () => {
   syncPortfolioYearFilter();
+  document.querySelectorAll('.portfolio-preview-button').forEach(button => {
+    const card = button.closest('.work-card');
+    const item = portfolioData.find(project => Number(project.id) === Number(card?.dataset.id));
+    const label = previewLabels().preview;
+    button.querySelector('span:last-child').textContent = label;
+    button.setAttribute('aria-label', `${localizedPortfolioValue(item, 'title')} ${label}`);
+  });
+  if (portfolioPreviewDialog?.open && activePreviewItem) {
+    const labels = previewLabels();
+    portfolioPreviewDialog.querySelector('#portfolio-preview-title').textContent = localizedPortfolioValue(activePreviewItem, 'title');
+    portfolioPreviewDialog.querySelector('.portfolio-preview-category').textContent = window.JWB_I18N?.category(activePreviewItem.categoryLabel) || activePreviewItem.categoryLabel;
+    portfolioPreviewDialog.querySelector('.portfolio-preview-description').textContent = localizedPortfolioValue(activePreviewItem, 'description') || '';
+    portfolioPreviewDialog.querySelector('.portfolio-preview-details').textContent = labels.details;
+    portfolioPreviewDialog.querySelector('.portfolio-preview-close').setAttribute('aria-label', labels.close);
+  }
   const favoritesLabel = document.querySelector('.favorites-filter-label');
   if (favoritesLabel) favoritesLabel.textContent = window.JWB_I18N?.t(activeFavoritesOnly ? 'favoritesOnlyOn' : 'favoritesOnly') || '즐겨찾기만 보기';
   document.querySelectorAll('.portfolio-favorite-toggle').forEach(button => {

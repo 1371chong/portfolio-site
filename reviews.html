@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JWB STUDIO 고객 후기 게시판. 크몽에서 실제 고객 후기와 평점을 확인하세요.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://www.wonbok.kr/reviews.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JWB STUDIO">
+  <meta property="og:title" content="고객 후기 | JWB STUDIO">
+  <meta property="og:description" content="크몽에서 JWB STUDIO의 실제 고객 후기와 평점을 확인하세요.">
+  <meta property="og:url" content="https://www.wonbok.kr/reviews.html">
+  <meta property="og:image" content="https://www.wonbok.kr/img/logo/logo.png">
+  <title>고객 후기 | JWB STUDIO</title>
+  <link rel="icon" href="img/logo/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/color-theme.css">
+  <link rel="stylesheet" href="css/redesign.css">
+  <link rel="stylesheet" href="css/reference-style.css">
+  <link rel="stylesheet" href="css/complete-redesign.css">
+  <link rel="stylesheet" href="css/reviews-page.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <script src="js/contact-config.js"></script>
+</head>
+<body class="site-page">
+<nav class="navbar" id="navbar" aria-label="주요 메뉴">
+        <div class="nav-inner">
+            <a href="index.html" class="brand" aria-label="JWB STUDIO"><img class="brand-symbol" src="img/logo/jwb-symbol.svg" alt=""><span class="brand-copy"><strong>JWB STUDIO</strong></span></a>
+            <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav-menu"><span></span><span></span><span></span></button>
+            <ul class="nav-menu" id="site-nav-menu">
+                <li><a href="index.html">홈</a></li>
+                <li><a href="about.html">소개</a></li>
+                <li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="portfolio-menu-toggle" aria-expanded="false" aria-controls="portfolio-submenu" data-i18n="portfolioMenu">포트폴리오</button><ul class="nav-submenu portfolio-submenu" id="portfolio-submenu" hidden><li><a href="portfolio.html#works" data-portfolio-category="all" data-i18n="portfolioAll">전체 포트폴리오</a></li><li><a href="portfolio-motion.html#works" data-portfolio-category="모션그래픽" data-i18n="catMotion">모션그래픽</a></li><li><a href="portfolio-3d.html#works" data-portfolio-category="3D 비주얼" data-i18n="cat3d">3D 비주얼</a></li><li><a href="portfolio-typography.html#works" data-portfolio-category="타이포그래픽" data-i18n="catTypography">타이포그래픽</a></li><li><a href="portfolio-poster.html#works" data-portfolio-category="포스터 디자인" data-i18n="catPoster">포스터 디자인</a></li><li><a href="portfolio-variety-poster.html#works" data-portfolio-category="예능 포스터" data-i18n="catVarietyPoster">예능 포스터</a></li><li><a href="portfolio-advertising.html#works" data-portfolio-category="광고영상" data-i18n="catAdvertising">광고영상</a></li><li><a href="portfolio-web-variety.html#works" data-portfolio-category="웹예능" data-i18n="catWebVariety">웹예능</a></li><li><a href="portfolio-youtube.html#works" data-portfolio-category="유튜브 홍보영상" data-i18n="catYoutube">유튜브 홍보영상</a></li><li><a href="portfolio-website.html#works" data-portfolio-category="웹사이트" data-i18n="catWebsite">웹사이트</a></li><li><a href="portfolio-automation.html#works" data-portfolio-category="자동화·봇" data-i18n="catAutomation">자동화·봇</a></li><li><a href="portfolio-other.html#works" data-portfolio-category="기타" data-i18n="catOther">기타</a></li></ul></li>
+                <li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="expertise-menu-toggle" aria-expanded="false" aria-controls="expertise-submenu" data-i18n="navExpertise">전문 분야</button><ul class="nav-submenu expertise-submenu" id="expertise-submenu" hidden><li><a href="skills.html" data-i18n="navExpertise">전문 분야</a></li><li><a href="workspace.html" data-i18n="navWorkspace">작업 환경</a></li><li><a href="workflow.html" data-i18n="workflowMenu">작업 과정</a></li></ul></li>
+                <li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="notices-menu-toggle" aria-expanded="false" aria-controls="notices-submenu" data-i18n="noticesMenu">공지사항</button><ul class="nav-submenu notices-submenu" id="notices-submenu" hidden><li><a href="notices.html" data-i18n="noticeAll">전체 공지</a></li><li><a href="notices-notice.html" data-i18n="noticeCategoryNotice">공지사항</a></li><li><a href="notices-updates.html" data-i18n="noticeCategoryUpdate">업데이트</a></li><li><a href="notices-work.html" data-i18n="noticeCategoryWork">작업 소식</a></li><li><a href="notices-events.html" data-i18n="noticeCategoryEvent">이벤트</a></li><li><a href="notices-maintenance.html" data-i18n="noticeCategoryMaintenance">점검 안내</a></li><li><a href="notices-other.html" data-i18n="noticeCategoryOther">기타</a></li></ul></li><li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="other-menu-toggle" aria-expanded="false" aria-controls="other-submenu" data-i18n="otherMenu">기타</button><ul class="nav-submenu other-submenu" id="other-submenu" hidden><li><a href="resources.html" data-i18n="resourcesMenu">자료실</a></li><li><a href="website-history.html" data-i18n="websiteHistoryMenu">웹사이트 연혁</a></li></ul></li>
+                <li><a href="faq.html" data-i18n="faqMenu">자주 묻는 질문</a></li>
+                <li class="nav-dropdown"><button type="button" class="nav-dropdown-toggle" id="outsourcing-menu-toggle" aria-expanded="false" aria-controls="outsourcing-submenu" data-i18n="outsourcingMenu">외주서비스</button><ul class="nav-submenu outsourcing-submenu" id="outsourcing-submenu" hidden><li><a href="outsourcing.html" data-i18n="outsourcingMenu">외주서비스</a></li><li><a href="reviews.html" data-i18n="reviewsMenu" aria-current="page">후기 게시판</a></li><li><a href="inquiry-status.html" data-i18n="inquiryStatusMenu">문의 진행 확인</a></li></ul></li>
+                <li><a href="admin-login.html" class="admin-nav-btn">관리자</a></li>
+                <li class="language-control">
+                    <button type="button" class="language-toggle" id="language-toggle" aria-label="언어 선택" aria-expanded="false" aria-haspopup="menu">KO</button>
+                    <div class="language-menu" id="language-menu" role="group" aria-label="언어 선택" hidden>
+                        <button type="button" data-language="ko" aria-pressed="true"><span>한국어</span><small>KO</small></button>
+                        <button type="button" data-language="en" aria-pressed="false"><span>English</span><small>EN</small></button>
+                        <button type="button" data-language="ja" aria-pressed="false"><span>日本語</span><small>JA</small></button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+<main class="reviews-page section bg-black" id="reviews">
+  <section class="page-title-banner reviews-page-banner" aria-labelledby="reviews-page-title">
+    <div class="page-title-banner-inner">
+      <div class="page-title-side">
+        <h1 id="reviews-page-title" data-i18n="reviewsTitle">후기 게시판</h1>
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="navHome">홈</a><span aria-hidden="true">›</span><a href="outsourcing.html" data-i18n="outsourcingMenu">외주서비스</a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="reviewsMenu">후기 게시판</span>
+        </nav>
+      </div>
+      <div class="page-title-message">
+        <p class="page-title-eyebrow" data-i18n="reviewsEyebrow">CLIENT REVIEWS · KMONG</p>
+        <h2 data-i18n="reviewsBannerSlogan">실제 고객의 경험으로 신뢰를 더합니다.</h2>
+        <p data-i18n="reviewsIntro">실제 의뢰 경험과 최신 평점은 크몽 서비스 페이지에서 확인하실 수 있습니다.</p>
+        <div class="reviews-banner-source"><span aria-hidden="true">★</span><strong>KMONG</strong><span data-i18n="reviewsSourceNote">원문과 최신 평점을 확인하세요</span></div>
+      </div>
+    </div>
+        <div class="page-title-model-wrap"><model-viewer class="page-title-model" src="assets/models/jwb-orbit-studio.glb" alt="JWB STUDIO detailed teal and silver orbital 3D sculpture" camera-controls auto-rotate rotation-per-second="14deg" interaction-prompt="none" shadow-intensity="0.8" exposure="1.05" camera-orbit="35deg 72deg 2.9m" field-of-view="30deg" loading="eager" reveal="auto"></model-viewer></div>
+            <span class="page-title-art page-title-art-one" aria-hidden="true"></span><span class="page-title-art page-title-art-two" aria-hidden="true"></span>
+  </section>
+  <div class="container reviews-container">
+    <section class="reviews-board" aria-labelledby="reviews-board-title">
+      <div class="reviews-board-head">
+        <div><span class="reviews-board-kicker" data-i18n="reviewsBoardKicker">REVIEW BOARD</span><h2 id="reviews-board-title" data-i18n="reviewsBoardTitle">후기 확인 안내</h2></div>
+        <span class="reviews-external-badge" data-i18n="reviewsExternal">크몽 원문 연결</span>
+      </div>
+      <article class="reviews-notice-card">
+        <span class="reviews-notice-mark" aria-hidden="true">↗</span>
+        <div class="reviews-notice-copy">
+          <span class="reviews-notice-label" data-i18n="reviewsNoticeLabel">안내</span>
+          <h3 data-i18n="reviewsNoticeTitle">후기와 평점은 크몽에서 확인해 주세요.</h3>
+          <p data-i18n="reviewsNoticeText">고객 후기는 크몽 서비스 페이지에서 등록·관리됩니다. 이 페이지의 버튼을 누르면 최신 후기와 평점이 표시되는 크몽 페이지로 이동합니다.</p>
+        </div>
+        <a class="reviews-kmong-button" id="reviews-kmong-link" href="https://kmong.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="reviewsCta">크몽 후기 보기</span><span aria-hidden="true">↗</span></a>
+      </article>
+      <p class="reviews-board-footnote" data-i18n="reviewsFootnote">후기 원문을 그대로 확인할 수 있도록 크몽에서 제공하는 내용을 기준으로 연결합니다.</p>
+    </section>
+    <div class="reviews-bottom-links">
+      <a href="outsourcing.html" data-i18n="reviewsServiceLink">외주 서비스 보기</a>
+      <a href="portfolio.html" data-i18n="reviewsPortfolioLink">포트폴리오 보기</a>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand brand-lockup"><img class="brand-symbol" src="img/logo/jwb-symbol.svg" alt=""><span class="brand-copy"><strong>JWB STUDIO</strong></span></div>
+                <div class="footer-policies">
+                    <a href="terms.html">이용약관</a>
+                    <a href="privacy.html">개인정보처리방침</a>
+                    <a href="email-policy.html">이메일무단수집거부</a>
+                    <a href="charter.html">이용자권리헌장</a>
+                </div>
+            </div>
+            <div class="footer-bottom mt-30">
+                <p class="copyright">© 2026 JWB STUDIO. All rights reserved.</p>
+                <p class="copyright">본 사이트는 상업적 목적이 아닌 개인 포트폴리오 사이트로 제작되었습니다.</p>
+            </div>
+            <div class="footer-3d-orbit" aria-hidden="true">
+                <span class="footer-3d-orbit-ring footer-3d-orbit-ring-a"></span>
+                <span class="footer-3d-orbit-ring footer-3d-orbit-ring-b"></span>
+                <span class="footer-3d-orbit-core"></span>
+                <span class="footer-3d-orbit-satellite"></span>
+            </div>
+        </div>
+    </footer>
+<script src="js/mobile-nav.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+  (() => {
+    const link = document.getElementById('reviews-kmong-link');
+    const configured = window.JWB_CONTACT?.kmongUrl;
+    try {
+      const url = new URL(configured || '');
+      if (url.protocol === 'https:' && /(^|\.)kmong\.com$/i.test(url.hostname)) link.href = url.href;
+    } catch (_) {}
+  })();
+</script>
+<script>
+  (() => {
+    const model = document.querySelector('.page-title-model');
+    if (!model) return;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => motionPreference.matches ? model.removeAttribute('auto-rotate') : model.setAttribute('auto-rotate', '');
+    syncMotion();
+    motionPreference.addEventListener?.('change', syncMotion);
+  })();
+</script>
+</body>
+</html>
+
+
+
+
+

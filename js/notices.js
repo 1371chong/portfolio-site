@@ -39,6 +39,51 @@ function renderNoticeAttachments(client, attachments) {
   return section;
 }
 
+function renderNoticeBody(value) {
+  const body = document.createElement('div');
+  body.className = 'notice-detail-copy';
+  const lines = String(value || '').replace(/\r\n?/g, '\n').split('\n');
+  let paragraph = [];
+  let list = null;
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    const node = document.createElement('p');
+    node.textContent = paragraph.join(' ');
+    body.append(node);
+    paragraph = [];
+  };
+  const flushList = () => {
+    if (list) body.append(list);
+    list = null;
+  };
+
+  lines.forEach(line => {
+    const text = line.trim();
+    if (!text) { flushParagraph(); flushList(); return; }
+    const heading = text.match(/^\[([^\]]{1,80})\]$/);
+    if (heading) {
+      flushParagraph(); flushList();
+      const title = document.createElement('h3');
+      title.textContent = heading[1];
+      body.append(title);
+      return;
+    }
+    const bullet = text.match(/^(?:[-*•▪◦❖✦✓✔]\s*|\d+[.)]\s+)(.+)$/);
+    if (bullet) {
+      flushParagraph();
+      if (!list) list = document.createElement('ul');
+      const item = document.createElement('li');
+      item.textContent = bullet[1];
+      list.append(item);
+      return;
+    }
+    flushList();
+    paragraph.push(text);
+  });
+  flushParagraph(); flushList();
+  return body;
+}
+
 function renderNoticeFilters(filterRoot, applyCategory) {
   const categories = ['전체', ...NOTICE_CATEGORIES];
   filterRoot.replaceChildren(...categories.map((category, index) => {
@@ -71,7 +116,7 @@ function refreshNoticeCategoryLabels() {
   document.querySelectorAll('.notice-tab').forEach(tab => { tab.textContent = localizedNoticeCategory(tab.dataset.category); });
   document.querySelectorAll('.notice-category-badge').forEach(badge => {
     const category = badge.closest('.notice-board-row')?.dataset.category || '';
-    badge.textContent = category === '공지사항' ? `[${localizedNoticeCategory(category)}]` : `[${localizedNoticeCategory(category).replace(/\s/g, '')}]`;
+    badge.textContent = localizedNoticeCategory(category);
   });
 }
 
@@ -121,6 +166,7 @@ async function loadNotices() {
     if (row.nextElementSibling) row.nextElementSibling.hidden = true;
     if (openId === row.dataset.noticeId) {
       openId = null;
+      document.body.classList.remove('notice-detail-open');
       if (updateHistory) updateUrl(null);
     }
   };
@@ -130,8 +176,9 @@ async function loadNotices() {
     row.classList.add('active'); row.setAttribute('aria-expanded', 'true');
     row.nextElementSibling.hidden = false;
     openId = row.dataset.noticeId;
+    document.body.classList.add('notice-detail-open');
     if (pushHistory) updateUrl(openId, true);
-    if (scrollToNotice) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (scrollToNotice) row.nextElementSibling.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   data.forEach(notice => {
@@ -146,7 +193,7 @@ async function loadNotices() {
 
     const title = document.createElement('div'); title.className = 'notice-col-title';
     const categoryBadge = document.createElement('span'); categoryBadge.className = 'notice-category-badge';
-    categoryBadge.textContent = category === '공지사항' ? '[공지]' : `[${category.replace(/\s/g, '')}]`;
+    categoryBadge.textContent = localizedNoticeCategory(category);
     const titleText = document.createElement('span');
     titleText.textContent = String(notice.title || '').replace(/^\[(공지|공지사항|업데이트|작업\s*소식|이벤트|점검\s*안내|기타)\]\s*/, '');
     const folder = document.createElement('span'); folder.className = 'notice-folder'; folder.textContent = '＋'; folder.setAttribute('aria-hidden', 'true');
@@ -163,9 +210,7 @@ async function loadNotices() {
     const content = document.createElement('div'); content.className = 'notice-content-row'; content.id = contentId; content.hidden = true;
     content.setAttribute('role', 'region'); content.setAttribute('aria-labelledby', `notice-title-${contentId}`);
     const detailHeader = document.createElement('div'); detailHeader.className = 'notice-detail-header';
-    const detailTitle = document.createElement('strong'); detailTitle.className = 'notice-detail-title'; detailTitle.id = `notice-title-${contentId}`; detailTitle.textContent = titleText.textContent;
-    const detailDate = document.createElement('time'); detailDate.className = 'notice-detail-date';
-    if (date.dateTime) { detailDate.dateTime = date.dateTime; detailDate.textContent = `게시일 ${date.textContent}`; }
+    const detailActions = document.createElement('div'); detailActions.className = 'notice-detail-toolbar';
     const actions = document.createElement('div'); actions.className = 'notice-detail-actions';
     const shareButton = document.createElement('button'); shareButton.type = 'button'; shareButton.className = 'notice-action notice-action-copy'; shareButton.textContent = '링크 복사';
     shareButton.setAttribute('aria-label', `${titleText.textContent} 공지 링크 복사`);
@@ -175,11 +220,19 @@ async function loadNotices() {
       try { await navigator.clipboard.writeText(url.toString()); shareButton.textContent = '복사 완료'; shareButton.classList.add('is-copied'); shareButton.setAttribute('aria-label', '공지 링크 복사 완료'); }
       catch { window.prompt('공지사항 공유 링크', url.toString()); }
     });
-    const closeButton = document.createElement('button'); closeButton.type = 'button'; closeButton.className = 'notice-action notice-action-close'; closeButton.textContent = '접기'; closeButton.setAttribute('aria-label', '공지 상세 접기');
+    const closeButton = document.createElement('button'); closeButton.type = 'button'; closeButton.className = 'notice-action notice-action-close'; closeButton.textContent = '목록으로'; closeButton.setAttribute('aria-label', '공지 목록으로 돌아가기');
     closeButton.addEventListener('click', event => { event.stopPropagation(); closeNotice(row); row.focus(); });
-    actions.append(shareButton, closeButton); detailHeader.append(detailTitle, detailDate, actions);
-    const paragraph = document.createElement('p'); paragraph.className = 'notice-detail-copy'; paragraph.textContent = notice.content || '';
-    content.append(detailHeader, paragraph);
+    actions.append(shareButton);
+    detailActions.append(closeButton, actions);
+    const detailTitle = document.createElement('h1'); detailTitle.className = 'notice-detail-title'; detailTitle.id = `notice-title-${contentId}`; detailTitle.textContent = titleText.textContent;
+    const detailMeta = document.createElement('div'); detailMeta.className = 'notice-detail-meta';
+    const detailCategory = document.createElement('span'); detailCategory.className = 'notice-detail-category'; detailCategory.dataset.categoryTone = noticeTone(category); detailCategory.textContent = localizedNoticeCategory(category);
+    const detailDate = document.createElement('time'); detailDate.className = 'notice-detail-date';
+    if (date.dateTime) { detailDate.dateTime = date.dateTime; detailDate.textContent = `게시일 ${date.textContent}`; }
+    detailMeta.append(detailCategory, detailDate);
+    detailHeader.append(detailActions, detailTitle, detailMeta);
+    const noticeBody = renderNoticeBody(notice.content);
+    content.append(detailHeader, noticeBody);
     const attachmentList = renderNoticeAttachments(client, notice.attachments);
     if (attachmentList) content.append(attachmentList);
 
